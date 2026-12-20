@@ -1,0 +1,19 @@
+JMComic-Android
+
+This application is a native Android port of JMComic-qt
+Copyright (C) 2022-2025 tonquer and contributors
+
+Original project: https://github.com/tonquer/JMComic-qt
+Licensed under the GNU Lesser General Public License v3.0 (see LICENSE).
+
+Third-party components:
+- AndroidX / Jetpack Compose / Room / DataStore / Navigation (Apache-2.0)
+- OkHttp (Apache-2.0)
+- Coil (Apache-2.0)
+- kotlinx.serialization / coroutines (Apache-2.0)
+- zip4j (Apache-2.0)
+- jcifs-ng (LGPL-2.1)
+- ExifInterface (Apache-2.0)
+- DocumentFile (Apache-2.0)
+
+The original graphics/logo are taken from JMComic-qt and remain under its license.

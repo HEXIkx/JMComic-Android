@@ -1,0 +1,50 @@
+package com.jmcomic.android.ui.navigation
+
+import android.net.Uri
+
+object Routes {
+    const val ROOT = "root"
+    const val LOGIN = "login"
+    const val SETTINGS = "settings"
+    const val BOOK = "book/{bookId}"
+    const val READER = "reader/{bookId}/{epsIndex}/{page}"
+    const val READER_LOCAL = "reader_local/{bookId}/{epsIndex}/{page}"
+    const val COMMENTS = "comments/{bookId}"
+    const val ALL_COMMENTS = "comments_all"
+    const val MY_COMMENTS = "comments_mine"
+    const val FAVORITES = "favorites"
+    const val LOCAL_FAVORITES = "favorites_local"
+    const val HISTORY = "history"
+    const val REMOTE_HISTORY = "history_remote"
+    const val LOCAL_LIBRARY = "local_library"
+    const val LOCAL_BOOK = "local_book/{id}"
+    const val NAS = "nas"
+    const val NAS_EDIT = "nas_edit/{nasId}"
+    const val FORBID = "forbid"
+    const val BACKUP = "backup"
+    const val HELP = "help"
+    const val ABOUT = "about"
+    const val SIGN = "sign"
+    const val DOWNLOAD_DETAIL = "download_detail/{bookId}"
+    const val BATCH_DOWNLOAD = "batch_download"
+    const val PROXY = "proxy"
+    const val USER_TOOLS = "user_tools"
+    const val DOWNLOAD_FORMAT = "download_format"
+    const val LOGS = "logs"
+    const val PLACEHOLDER = "placeholder/{title}"
+    const val NOTIFICATIONS = "notifications"
+    const val TRACKING = "tracking"
+    const val TAG_FAVORITES = "tag_favorites"
+    const val TASKS = "tasks"
+
+    fun book(id: String): String = "book/$id"
+    fun reader(bookId: String, epsIndex: Int, page: Int = -1): String =
+        "reader/$bookId/$epsIndex/$page"
+    fun readerLocal(id: String, epsIndex: Int, page: Int = -1): String =
+        "reader_local/$id/$epsIndex/$page"
+    fun comments(bookId: String): String = "comments/$bookId"
+    fun localBook(id: String): String = "local_book/$id"
+    fun nasEdit(nasId: Long): String = "nas_edit/$nasId"
+    fun downloadDetail(bookId: String): String = "download_detail/$bookId"
+    fun placeholder(title: String): String = "placeholder/${Uri.encode(title)}"
+}

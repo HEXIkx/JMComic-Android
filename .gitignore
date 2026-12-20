@@ -1,0 +1,36 @@
+# Gradle / Kotlin
+.gradle/
+.kotlin/
+build/
+**/build/
+*.hprof
+
+# Android Studio / IDE
+.idea/
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
+.vscode/
+local.properties
+
+# 构建产物（请通过 GitHub Releases 分发 APK）
+*.apk
+*.aab
+*.dex
+dist/
+
+# 签名与凭据（禁止提交）
+*.jks
+*.keystore
+keystore.properties
+*.p12
+*.pfx
+.env
+.env.*
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+*~
