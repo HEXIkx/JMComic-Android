@@ -18,22 +18,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Cloud
-import androidx.compose.material.icons.filled.Collections
-import androidx.compose.material.icons.filled.Comment
-import androidx.compose.material.icons.filled.Folder
-import androidx.compose.material.icons.filled.Help
-import androidx.compose.material.icons.filled.History
-import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.Logout
-import androidx.compose.material.icons.filled.Notifications
-import androidx.compose.material.icons.filled.ShoppingCart
-import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.Star
-import androidx.compose.material.icons.filled.VisibilityOff
-import androidx.compose.material.icons.filled.Whatshot
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -66,6 +50,7 @@ import com.jmcomic.android.di.AppGraph
 import com.jmcomic.android.ui.account.SignInDialog
 import com.jmcomic.android.ui.navigation.Routes
 import kotlinx.coroutines.launch
+import com.jmcomic.android.ui.icons.JmIcons
 
 private data class MineEntry(val title: String, val icon: ImageVector, val route: String)
 
@@ -93,24 +78,24 @@ fun MineScreen(nav: NavController) {
 
     val entries = remember {
         listOf(
-            MineEntry("我的收藏", Icons.Filled.Star, Routes.FAVORITES),
-            MineEntry("我的评论", Icons.Filled.Comment, Routes.MY_COMMENTS),
-            MineEntry("观看记录", Icons.Filled.History, Routes.REMOTE_HISTORY),
-            MineEntry("历史", Icons.Filled.History, Routes.HISTORY),
-            MineEntry("本地收藏", Icons.Filled.Collections, Routes.LOCAL_FAVORITES),
-            MineEntry("本地漫画", Icons.Filled.Folder, Routes.LOCAL_LIBRARY),
-            MineEntry("网络存储", Icons.Filled.Cloud, Routes.NAS),
-            MineEntry("全部评论", Icons.Filled.Comment, Routes.ALL_COMMENTS),
-            MineEntry("通知", Icons.Filled.Notifications, Routes.NOTIFICATIONS),
-            MineEntry("连载跟踪", Icons.Filled.History, Routes.TRACKING),
-            MineEntry("收藏标签", Icons.Filled.Star, Routes.TAG_FAVORITES),
-            MineEntry("任务/金币", Icons.Filled.ShoppingCart, Routes.TASKS),
-            MineEntry("屏蔽词", Icons.Filled.VisibilityOff, Routes.FORBID),
-            MineEntry("账号工具", Icons.Filled.Person, Routes.USER_TOOLS),
-            MineEntry("分流与代理", Icons.Filled.Whatshot, Routes.PROXY),
-            MineEntry("配置备份", Icons.Filled.Lock, Routes.BACKUP),
-            MineEntry("帮助", Icons.Filled.Help, Routes.HELP),
-            MineEntry("设置", Icons.Filled.Settings, Routes.SETTINGS),
+            MineEntry("我的收藏", JmIcons.Star, Routes.FAVORITES),
+            MineEntry("我的评论", JmIcons.Comment, Routes.MY_COMMENTS),
+            MineEntry("观看记录", JmIcons.History, Routes.REMOTE_HISTORY),
+            MineEntry("历史", JmIcons.History, Routes.HISTORY),
+            MineEntry("本地收藏", JmIcons.Collections, Routes.LOCAL_FAVORITES),
+            MineEntry("本地漫画", JmIcons.Folder, Routes.LOCAL_LIBRARY),
+            MineEntry("网络存储", JmIcons.Cloud, Routes.NAS),
+            MineEntry("全部评论", JmIcons.Comment, Routes.ALL_COMMENTS),
+            MineEntry("通知", JmIcons.Notifications, Routes.NOTIFICATIONS),
+            MineEntry("连载跟踪", JmIcons.History, Routes.TRACKING),
+            MineEntry("收藏标签", JmIcons.Star, Routes.TAG_FAVORITES),
+            MineEntry("任务/金币", JmIcons.ShoppingCart, Routes.TASKS),
+            MineEntry("屏蔽词", JmIcons.VisibilityOff, Routes.FORBID),
+            MineEntry("账号工具", JmIcons.Person, Routes.USER_TOOLS),
+            MineEntry("分流与代理", JmIcons.Whatshot, Routes.PROXY),
+            MineEntry("配置备份", JmIcons.Lock, Routes.BACKUP),
+            MineEntry("帮助", JmIcons.Help, Routes.HELP),
+            MineEntry("设置", JmIcons.Settings, Routes.SETTINGS),
         )
     }
 
@@ -144,7 +129,7 @@ fun MineScreen(nav: NavController) {
                         .clickable { showAvatarHelp = true },
                     contentAlignment = Alignment.Center,
                 ) {
-                    Icon(Icons.Filled.Person, contentDescription = null)
+                    Icon(JmIcons.Person, contentDescription = null)
                     if (avatarUrl.isNotBlank()) {
                         AsyncImage(
                             model = avatarUrl,
@@ -217,7 +202,7 @@ fun MineScreen(nav: NavController) {
                         onClick = { showLogout = true },
                         contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 14.dp, vertical = 6.dp),
                     ) {
-                        Icon(Icons.Filled.Logout, contentDescription = null, modifier = Modifier.size(16.dp))
+                        Icon(JmIcons.Logout, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(Modifier.size(4.dp))
                         Text("登出")
                     }

@@ -10,8 +10,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Button
 import androidx.compose.material3.DropdownMenu
@@ -37,6 +35,7 @@ import androidx.navigation.NavController
 import com.jmcomic.android.di.AppGraph
 import com.jmcomic.android.ui.common.JmTopBar
 import kotlinx.coroutines.launch
+import com.jmcomic.android.ui.icons.JmIcons
 
 private data class ConvertRule(val type: Int, val source: String, val target: String)
 
@@ -87,7 +86,7 @@ fun DownloadFormatScreen(nav: NavController) {
                             style = MaterialTheme.typography.bodyMedium,
                         )
                         IconButton(onClick = { rules = rules.toMutableList().also { it.removeAt(index) } }) {
-                            Icon(Icons.Filled.Delete, contentDescription = "删除")
+                            Icon(JmIcons.Delete, contentDescription = "删除")
                         }
                     }
                 }

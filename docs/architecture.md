@@ -6,7 +6,7 @@
 
 - 单 Activity + Jetpack Compose + Material 3；Navigation Compose 管理页面路由。
 - 单 Gradle 模块 `:app`；Kotlin 2.2.20、AGP 8.13.2、Gradle 8.13、JDK 17。
-- `minSdk 26`、`targetSdk 36`、`compileSdk 36`；`versionName = "1.3.8-android.1"`；调试包 `applicationIdSuffix = ".debug"`。
+- `minSdk 26`、`targetSdk 36`、`compileSdk 36`；`versionName = "1.3.8-android.2"`；调试包 `applicationIdSuffix = ".debug"`。
 - 持久化：DataStore Preferences（设置 JSON 字符串）、Room（下载/收藏/历史/本地目录等）、应用私有文件（会话、日志、远端配置）、Keystore（密码）、磁盘图片缓存。
 - 无 Hilt/KAPT，服务定位集中在 `di/AppGraph.kt`。
 

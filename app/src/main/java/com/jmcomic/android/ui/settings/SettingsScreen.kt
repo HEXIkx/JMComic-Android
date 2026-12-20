@@ -17,8 +17,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -56,6 +54,7 @@ import com.jmcomic.android.ui.navigation.Routes
 import com.jmcomic.android.util.ConfigIniImporter
 import com.jmcomic.android.util.LocaleUtil
 import kotlinx.coroutines.launch
+import com.jmcomic.android.ui.icons.JmIcons
 
 @Composable
 fun SettingsScreen(nav: NavController) {
@@ -252,7 +251,7 @@ private fun SettingRow(
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.primary,
                     )
-                    Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null)
+                    Icon(JmIcons.KeyboardArrowRight, contentDescription = null)
                 }
                 is SettingControl.Action -> {
                     if (item.key == "SavePath" || item.key == "FontName" || item.key == "DownloadConvertFmt") {
@@ -263,7 +262,7 @@ private fun SettingRow(
                             maxLines = 1,
                         )
                     }
-                    Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null)
+                    Icon(JmIcons.KeyboardArrowRight, contentDescription = null)
                 }
                 is SettingControl.Slider -> Text("${value}${control.unit}", style = MaterialTheme.typography.bodyMedium)
                 is SettingControl.Info -> Text(

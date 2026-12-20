@@ -140,7 +140,15 @@ $ANDROID_HOME/build-tools/36.0.0/apksigner verify --verbose --print-certs dist/j
 - 当前发布构建未开启混淆/压缩（`isMinifyEnabled = false`），保留与调试版一致的运行行为，便于排查问题。
 - 上传 GitHub Releases 时建议同时附 `SHA256SUMS.txt` 和 `CHANGELOG.md` 对应版本说明；Release 资产：`jmcomic-android-1.3.8-release.apk`、`jmcomic-android-1.3.8-debug.apk`、`SHA256SUMS.txt`。
 
-### 7.3 发布注意
+### 7.3 包体积策略
+
+- 正式包开启 `isMinifyEnabled = true` 与 `isShrinkResources = true`，R8 会移除未引用类并压缩/混淆；当前正式包约 4.4 MB。
+- 调试包保持 `isMinifyEnabled = false`，方便直接调试；仅移除未使用的第三方库、tooling 与完整图标库（约 18 MB）。若只看安装体积请使用正式包。
+- `material-icons-extended` 已替换为 `app/src/main/java/com/jmcomic/android/ui/icons/JmIcons.kt`：只包含界面使用的 Material 图标路径（Material Design Icons，Apache-2.0）。新增图标时在 `JmIcons` 中补充同路径定义，避免重新引入完整图标库。
+- jcifs-ng 使用 slf4j 日志门面，Android 无绑定实现；`proguard-rules.pro` 中保留 `-dontwarn org.slf4j.impl.StaticLoggerBinder`，否则 R8 报缺失类。
+- 依赖变更后请同时检查 `releaseRuntimeClasspath` 与最终 APK 体积，新增库前确认是否仅为少量功能引入大体积传递依赖。
+
+### 7.4 发布注意
 
 - GitHub 公开仓库不要包含：`local.properties`、签名 keystore、`keystore.properties`、`.env`、用户账号/密码、GitHub 令牌、`files/`/`cache/`/`session.json` 等运行数据。
 - 提交前可执行 `git status` 与常规敏感信息自查（仓库历史中也要避免出现真实令牌、密码、签名文件）。

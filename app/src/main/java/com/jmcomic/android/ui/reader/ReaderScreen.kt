@@ -39,18 +39,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.VerticalPager
 import androidx.compose.foundation.pager.rememberPagerState
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.Fullscreen
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.List
-import androidx.compose.material.icons.filled.Save
-import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.SkipNext
-import androidx.compose.material.icons.filled.SkipPrevious
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
@@ -126,6 +114,7 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.nio.ByteBuffer
+import com.jmcomic.android.ui.icons.JmIcons
 
 private const val MAX_LOAD_RETRIES = 2
 private const val ANIMATED_RETAIN_BYTES = 144L * 1024 * 1024
@@ -1430,7 +1419,7 @@ private fun ReaderTopBar(
         ) {
             IconButton(onClick = onBack) {
                 Icon(
-                    Icons.AutoMirrored.Filled.ArrowBack,
+                    JmIcons.ArrowBack,
                     contentDescription = "返回",
                     tint = MaterialTheme.colorScheme.onSurface,
                 )
@@ -1451,7 +1440,7 @@ private fun ReaderTopBar(
             }
             IconButton(onClick = onChapters) {
                 Icon(
-                    Icons.Filled.List,
+                    JmIcons.List,
                     contentDescription = "章节",
                     tint = MaterialTheme.colorScheme.onSurface,
                 )
@@ -1555,7 +1544,7 @@ private fun ReaderBottomBar(
                 if (state.epsIndex > 0) {
                     IconButton(onClick = onPrevChapter) {
                         Icon(
-                            Icons.Filled.SkipPrevious,
+                            JmIcons.SkipPrevious,
                             contentDescription = "上一章",
                             tint = MaterialTheme.colorScheme.onSurface,
                         )
@@ -1564,7 +1553,7 @@ private fun ReaderBottomBar(
                 if (state.epsIndex < chapterCount - 1) {
                     IconButton(onClick = onNextChapter) {
                         Icon(
-                            Icons.Filled.SkipNext,
+                            JmIcons.SkipNext,
                             contentDescription = "下一章",
                             tint = MaterialTheme.colorScheme.onSurface,
                         )
@@ -1578,7 +1567,7 @@ private fun ReaderBottomBar(
                 if (pageMode) {
                     IconButton(onClick = onPrevPage) {
                         Icon(
-                            Icons.AutoMirrored.Filled.KeyboardArrowLeft,
+                            JmIcons.KeyboardArrowLeft,
                             contentDescription = "上一页",
                             tint = MaterialTheme.colorScheme.onSurface,
                         )
@@ -1600,7 +1589,7 @@ private fun ReaderBottomBar(
                 if (pageMode) {
                     IconButton(onClick = onNextPage) {
                         Icon(
-                            Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                            JmIcons.KeyboardArrowRight,
                             contentDescription = "下一页",
                             tint = MaterialTheme.colorScheme.onSurface,
                         )
@@ -1616,11 +1605,11 @@ private fun ReaderBottomBar(
                 horizontalArrangement = Arrangement.SpaceEvenly,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                ReaderAction(Icons.Filled.List, "章节", onChapters)
-                ReaderAction(Icons.Filled.Settings, "阅读设置", onModes)
-                ReaderAction(Icons.Filled.Save, "保存", onSave)
-                ReaderAction(Icons.Filled.Info, "信息", onInfo)
-                ReaderAction(Icons.Filled.Fullscreen, "全屏", onToggleFullscreen)
+                ReaderAction(JmIcons.List, "章节", onChapters)
+                ReaderAction(JmIcons.Settings, "阅读设置", onModes)
+                ReaderAction(JmIcons.Save, "保存", onSave)
+                ReaderAction(JmIcons.Info, "信息", onInfo)
+                ReaderAction(JmIcons.Fullscreen, "全屏", onToggleFullscreen)
             }
         }
     }

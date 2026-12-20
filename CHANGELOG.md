@@ -2,6 +2,17 @@
 
 本项目的版本号取自 Android `versionName`；功能语义与设置键名对齐桌面端 [JMComic-qt](https://github.com/tonquer/JMComic-qt)。更详细的实现说明见 [docs/](docs/README.md)。
 
+## [1.3.8-android.2] - 2026-12-20
+
+### 安装包体积优化
+
+- 正式包开启 R8 代码压缩/混淆与资源收缩；此前 `release` 未开启 minify/shrink，完整保留了未使用库类与资源。
+- 移除未使用的依赖声明：`androidx.appcompat`、显式 lifecycle 依赖、`zip4j`、`androidx.compose.material:material-icons-extended`、Compose tooling/preview 与无源码的 `androidTest` 依赖；`coil` 仅保留 `coil-compose` 入口。
+- 新增本地 `JmIcons`：仅保留界面实际使用的 Material 图标路径，替代包含全部图标的 `material-icons-extended`，调试包同步受益。
+- 补充 jcifs 的 slf4j 绑定缺失 `-dontwarn` 规则（Android 不提供 slf4j binding）。
+- 正式签名包约 4.4 MB（此前约 18 MB）；调试包不再引入完整图标库与 tooling，但保持未混淆以方便调试（约 18 MB）。
+- 功能与协议无变化；Release 签名证书与包名保持不变。
+
 ## [1.3.8-android.1] - 2026-12
 
 首个公开的 Android 原生移植版本，包含 2026-12 移植与真机联调阶段的全部改动。

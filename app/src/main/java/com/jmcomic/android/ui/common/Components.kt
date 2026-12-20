@@ -20,9 +20,6 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.BrokenImage
-import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
@@ -47,6 +44,7 @@ import androidx.compose.runtime.getValue
 import com.jmcomic.android.core.net.JmImageUrls
 import com.jmcomic.android.di.AppGraph
 import com.jmcomic.android.core.model.Book
+import com.jmcomic.android.ui.icons.JmIcons
 
 @Composable
 fun LoadingView(modifier: Modifier = Modifier, text: String = "加载中…") {
@@ -71,7 +69,7 @@ fun ErrorView(message: String, modifier: Modifier = Modifier, onRetry: () -> Uni
     Box(modifier = modifier.fillMaxWidth().padding(24.dp), contentAlignment = Alignment.Center) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Icon(
-                Icons.Filled.BrokenImage,
+                JmIcons.BrokenImage,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.size(32.dp),
@@ -80,7 +78,7 @@ fun ErrorView(message: String, modifier: Modifier = Modifier, onRetry: () -> Uni
             Text(message, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyMedium)
             Spacer(Modifier.height(12.dp))
             OutlinedButton(onClick = onRetry) {
-                Icon(Icons.Filled.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
+                Icon(JmIcons.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(6.dp))
                 Text("重试")
             }

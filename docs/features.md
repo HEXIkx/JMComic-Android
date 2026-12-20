@@ -1,6 +1,6 @@
 # 功能对照：桌面端 → Android
 
-基准：桌面端 [JMComic-qt](https://github.com/tonquer/JMComic-qt)（PySide6）与本仓库 `1.3.8-android.1`（2026-12）。✅ 表示已实现并有代码/真机验证；⚠️ 表示可用但有限制；❌ 表示未实现或按需求移除。
+基准：桌面端 [JMComic-qt](https://github.com/tonquer/JMComic-qt)（PySide6）与本仓库 `1.3.8-android.2`（2026-12）。✅ 表示已实现并有代码/真机验证；⚠️ 表示可用但有限制；❌ 表示未实现或按需求移除。
 
 ## 1. 账号与用户
 

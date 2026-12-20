@@ -14,11 +14,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Pause
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.PlaylistAdd
-import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
@@ -54,6 +49,7 @@ import com.jmcomic.android.ui.common.EmptyView
 import com.jmcomic.android.ui.common.JmTopBar
 import com.jmcomic.android.ui.navigation.Routes
 import kotlinx.coroutines.launch
+import com.jmcomic.android.ui.icons.JmIcons
 
 class DownloadScreenState
 
@@ -96,16 +92,16 @@ fun DownloadScreen(nav: NavController, state: DownloadScreenState) {
                 title = "下载（${tasks.size}）",
                 actions = {
                     IconButton(onClick = { nav.navigate(Routes.BATCH_DOWNLOAD) }) {
-                        Icon(Icons.Filled.PlaylistAdd, contentDescription = "批量下载")
+                        Icon(JmIcons.PlaylistAdd, contentDescription = "批量下载")
                     }
                     IconButton(onClick = { nav.navigate(Routes.DOWNLOAD_FORMAT) }) {
-                        Icon(Icons.Filled.Tune, contentDescription = "格式转换")
+                        Icon(JmIcons.Tune, contentDescription = "格式转换")
                     }
                     IconButton(onClick = { AppGraph.downloads.resumeAll() }) {
-                        Icon(Icons.Filled.PlayArrow, contentDescription = "全部开始")
+                        Icon(JmIcons.PlayArrow, contentDescription = "全部开始")
                     }
                     IconButton(onClick = { AppGraph.downloads.pauseAll() }) {
-                        Icon(Icons.Filled.Pause, contentDescription = "全部暂停")
+                        Icon(JmIcons.Pause, contentDescription = "全部暂停")
                     }
                 },
             )

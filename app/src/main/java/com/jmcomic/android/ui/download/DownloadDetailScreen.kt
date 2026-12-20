@@ -13,11 +13,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import com.jmcomic.android.ui.nas.nasProtocolName
 import com.jmcomic.android.ui.download.statusText
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CloudUpload
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Pause
-import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -45,6 +40,7 @@ import com.jmcomic.android.ui.common.EmptyView
 import com.jmcomic.android.ui.common.JmTopBar
 import com.jmcomic.android.ui.navigation.Routes
 import kotlinx.coroutines.launch
+import com.jmcomic.android.ui.icons.JmIcons
 
 @Composable
 fun DownloadDetailScreen(nav: NavController, bookId: String) {
@@ -66,18 +62,18 @@ fun DownloadDetailScreen(nav: NavController, bookId: String) {
                     val status = task?.let { DownloadStatus.from(it.status) }
                     if (status == DownloadStatus.Pause || status == DownloadStatus.Error) {
                         IconButton(onClick = { scope.launch { AppGraph.downloads.resume(bookId) } }) {
-                            Icon(Icons.Filled.PlayArrow, contentDescription = "开始")
+                            Icon(JmIcons.PlayArrow, contentDescription = "开始")
                         }
                     } else {
                         IconButton(onClick = { scope.launch { AppGraph.downloads.pause(bookId) } }) {
-                            Icon(Icons.Filled.Pause, contentDescription = "暂停")
+                            Icon(JmIcons.Pause, contentDescription = "暂停")
                         }
                     }
                     IconButton(onClick = { showUploadPicker = true }) {
-                        Icon(Icons.Filled.CloudUpload, contentDescription = "上传到 NAS")
+                        Icon(JmIcons.CloudUpload, contentDescription = "上传到 NAS")
                     }
                     IconButton(onClick = { confirmDelete = true }) {
-                        Icon(Icons.Filled.Delete, contentDescription = "删除")
+                        Icon(JmIcons.Delete, contentDescription = "删除")
                     }
                 },
             )

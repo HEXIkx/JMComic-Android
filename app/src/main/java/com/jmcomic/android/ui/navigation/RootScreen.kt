@@ -3,12 +3,6 @@ package com.jmcomic.android.ui.navigation
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.Explore
-import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
@@ -40,15 +34,16 @@ import com.jmcomic.android.ui.home.HomeScreenState
 import com.jmcomic.android.ui.mine.MineScreen
 import com.jmcomic.android.ui.search.SearchScreen
 import com.jmcomic.android.ui.search.SearchScreenState
+import com.jmcomic.android.ui.icons.JmIcons
 
 private data class RootTab(val label: String, val icon: ImageVector)
 
 private val tabs = listOf(
-    RootTab("首页", Icons.Filled.Home),
-    RootTab("探索", Icons.Filled.Explore),
-    RootTab("搜索", Icons.Filled.Search),
-    RootTab("下载", Icons.Filled.Download),
-    RootTab("我的", Icons.Filled.Person),
+    RootTab("首页", JmIcons.Home),
+    RootTab("探索", JmIcons.Explore),
+    RootTab("搜索", JmIcons.Search),
+    RootTab("下载", JmIcons.Download),
+    RootTab("我的", JmIcons.Person),
 )
 
 @Composable

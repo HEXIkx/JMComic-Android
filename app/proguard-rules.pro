@@ -9,3 +9,6 @@
 # jcifs-ng uses reflection for providers.
 -keep class jcifs.** { *; }
 -dontwarn jcifs.**
+
+# jcifs-ng logs through slf4j; Android builds have no slf4j binding.
+-dontwarn org.slf4j.impl.StaticLoggerBinder

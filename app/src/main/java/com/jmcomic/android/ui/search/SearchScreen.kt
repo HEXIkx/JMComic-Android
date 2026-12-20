@@ -13,9 +13,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -58,6 +55,7 @@ import com.jmcomic.android.ui.common.userMessage
 import com.jmcomic.android.core.util.forbidFiltered
 import com.jmcomic.android.ui.navigation.Routes
 import kotlinx.coroutines.launch
+import com.jmcomic.android.ui.icons.JmIcons
 
 private val SEARCH_TYPES = listOf(
     "全部" to null,
@@ -212,7 +210,7 @@ fun SearchScreen(nav: NavController, state: SearchScreenState) {
                 singleLine = true,
                 trailingIcon = {
                     IconButton(onClick = { submit() }) {
-                        Icon(Icons.Filled.Search, contentDescription = "搜索")
+                        Icon(JmIcons.Search, contentDescription = "搜索")
                     }
                 },
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
@@ -220,7 +218,7 @@ fun SearchScreen(nav: NavController, state: SearchScreenState) {
                 modifier = Modifier.weight(1f),
             )
             IconButton(onClick = { filtersOpen = !filtersOpen }) {
-                Icon(Icons.Filled.Tune, contentDescription = "高级搜索")
+                Icon(JmIcons.Tune, contentDescription = "高级搜索")
             }
         }
         if (filtersOpen) {

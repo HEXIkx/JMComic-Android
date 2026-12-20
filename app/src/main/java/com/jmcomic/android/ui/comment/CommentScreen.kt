@@ -17,8 +17,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
@@ -60,6 +58,7 @@ import com.jmcomic.android.ui.common.PageSlice
 import com.jmcomic.android.ui.common.PagedLoader
 import com.jmcomic.android.ui.common.userMessage
 import kotlinx.coroutines.launch
+import com.jmcomic.android.ui.icons.JmIcons
 
 private val COMMENT_MODES = listOf(
     "全部" to "all",
@@ -203,7 +202,7 @@ fun CommentListScreen(
                             }
                         },
                     ) {
-                        Icon(Icons.AutoMirrored.Filled.Send, contentDescription = "发送")
+                        Icon(JmIcons.Send, contentDescription = "发送")
                     }
                 }
             }

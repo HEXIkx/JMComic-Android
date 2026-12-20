@@ -20,11 +20,6 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.FolderOpen
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
@@ -62,6 +57,7 @@ import com.jmcomic.android.ui.common.userMessage
 import com.jmcomic.android.ui.navigation.Routes
 import kotlinx.coroutines.launch
 import java.io.File
+import com.jmcomic.android.ui.icons.JmIcons
 
 @Composable
 fun LocalLibraryScreen(nav: NavController) {
@@ -132,7 +128,7 @@ fun LocalLibraryScreen(nav: NavController) {
                 onBack = { nav.popBackStack() },
                 actions = {
                     IconButton(onClick = { showImport = true }) {
-                        Icon(Icons.Filled.Add, contentDescription = "导入")
+                        Icon(JmIcons.Add, contentDescription = "导入")
                     }
                 },
             )
@@ -144,7 +140,7 @@ fun LocalLibraryScreen(nav: NavController) {
                 value = query,
                 onValueChange = { query = it },
                 placeholder = { Text("搜索本地漫画标题…") },
-                leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
+                leadingIcon = { Icon(JmIcons.Search, contentDescription = null) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp),
             )
@@ -297,7 +293,7 @@ fun LocalLibraryScreen(nav: NavController) {
                             reloadCategories()
                         }
                     }) {
-                        Icon(Icons.Filled.Delete, contentDescription = null)
+                        Icon(JmIcons.Delete, contentDescription = null)
                         Text("从本地库移除")
                     }
                 }
@@ -326,7 +322,7 @@ private fun LocalBookCard(book: LocalBookEntity, onClick: () -> Unit, onLongClic
                 )
             } else {
                 Icon(
-                    Icons.Filled.FolderOpen,
+                    JmIcons.FolderOpen,
                     contentDescription = null,
                     modifier = Modifier.align(Alignment.Center),
                 )

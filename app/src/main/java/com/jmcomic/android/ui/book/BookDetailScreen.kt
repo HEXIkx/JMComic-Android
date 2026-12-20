@@ -22,19 +22,6 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CloudUpload
-import androidx.compose.material.icons.filled.ExpandLess
-import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.filled.FavoriteBorder
-import androidx.compose.material.icons.filled.ExpandMore
-import androidx.compose.material.icons.filled.Comment
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.Star
-import androidx.compose.material.icons.filled.StarBorder
-import androidx.compose.material.icons.filled.Storefront
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Button
@@ -83,6 +70,7 @@ import com.jmcomic.android.ui.common.SkeletonDetail
 import com.jmcomic.android.ui.common.userMessage
 import com.jmcomic.android.ui.navigation.Routes
 import kotlinx.coroutines.launch
+import com.jmcomic.android.ui.icons.JmIcons
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -362,7 +350,7 @@ fun BookDetailScreen(nav: NavController, bookId: String) {
                                     modifier = Modifier.weight(1f),
                                 )
                                 Icon(
-                                    if (expanded) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore,
+                                    if (expanded) JmIcons.ExpandLess else JmIcons.ExpandMore,
                                     contentDescription = if (expanded) "收起" else "展开",
                                 )
                             }
@@ -569,13 +557,13 @@ private fun ActionRow(
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Button(onClick = onClickRead) {
-            Icon(Icons.Filled.PlayArrow, contentDescription = null, modifier = Modifier.size(18.dp))
+            Icon(JmIcons.PlayArrow, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(4.dp))
             Text("阅读")
         }
         FilledTonalButton(onClick = onClickFavorite, enabled = !busy) {
             Icon(
-                if (isFavorite) Icons.Filled.Star else Icons.Filled.StarBorder,
+                if (isFavorite) JmIcons.Star else JmIcons.StarBorder,
                 contentDescription = null,
                 modifier = Modifier.size(18.dp),
             )
@@ -583,31 +571,31 @@ private fun ActionRow(
         }
         FilledTonalButton(onClick = onClickLike) {
             Icon(
-                if (isLiked) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
+                if (isLiked) JmIcons.Favorite else JmIcons.FavoriteBorder,
                 contentDescription = null,
                 modifier = Modifier.size(18.dp),
             )
             Text(if (isLiked) "已点赞" else "点赞")
         }
         OutlinedButton(onClick = onClickDownload) {
-            Icon(Icons.Filled.Download, contentDescription = null, modifier = Modifier.size(18.dp))
+            Icon(JmIcons.Download, contentDescription = null, modifier = Modifier.size(18.dp))
             Text("下载")
         }
         OutlinedButton(onClick = onClickComment) {
-            Icon(Icons.Filled.Comment, contentDescription = null, modifier = Modifier.size(18.dp))
+            Icon(JmIcons.Comment, contentDescription = null, modifier = Modifier.size(18.dp))
             Text("${book.commentTotal}")
         }
         OutlinedButton(onClick = onClickStorage) {
-            Icon(Icons.Filled.CloudUpload, contentDescription = null, modifier = Modifier.size(18.dp))
+            Icon(JmIcons.CloudUpload, contentDescription = null, modifier = Modifier.size(18.dp))
             Text("存储")
         }
         OutlinedButton(onClick = onClickClean) {
-            Icon(Icons.Filled.Delete, contentDescription = null, modifier = Modifier.size(18.dp))
+            Icon(JmIcons.Delete, contentDescription = null, modifier = Modifier.size(18.dp))
             Text("清理")
         }
         if (book.price > 0 && !book.purchased) {
             OutlinedButton(onClick = onClickBuy, enabled = !busy) {
-                Icon(Icons.Filled.Storefront, contentDescription = null, modifier = Modifier.size(18.dp))
+                Icon(JmIcons.Storefront, contentDescription = null, modifier = Modifier.size(18.dp))
                 Text("购买")
             }
         }

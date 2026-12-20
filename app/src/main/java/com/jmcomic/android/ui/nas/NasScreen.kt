@@ -15,11 +15,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.NetworkCheck
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -52,6 +47,7 @@ import com.jmcomic.android.ui.common.EmptyView
 import com.jmcomic.android.ui.common.JmTopBar
 import com.jmcomic.android.ui.navigation.Routes
 import kotlinx.coroutines.launch
+import com.jmcomic.android.ui.icons.JmIcons
 
 val NAS_PROTOCOLS = listOf("WebDAV", "SMB", "本地路径", "SMBv3")
 
@@ -72,7 +68,7 @@ fun NasScreen(nav: NavController) {
                 onBack = { nav.popBackStack() },
                 actions = {
                     IconButton(onClick = { nav.navigate(Routes.nasEdit(0)) }) {
-                        Icon(Icons.Filled.Add, contentDescription = "添加存储")
+                        Icon(JmIcons.Add, contentDescription = "添加存储")
                     }
                 },
             )
@@ -116,7 +112,7 @@ fun NasScreen(nav: NavController) {
                                     snackbar.showSnackbar(if (ok) "连接成功" else "连接失败：$msg")
                                 }
                             }) {
-                                Icon(Icons.Filled.NetworkCheck, contentDescription = "测试连接")
+                                Icon(JmIcons.NetworkCheck, contentDescription = "测试连接")
                             }
                             IconButton(onClick = {
                                 scope.launch {
@@ -124,7 +120,7 @@ fun NasScreen(nav: NavController) {
                                     snackbar.showSnackbar("已删除存储配置")
                                 }
                             }) {
-                                Icon(Icons.Filled.Delete, contentDescription = "删除")
+                                Icon(JmIcons.Delete, contentDescription = "删除")
                             }
                         }
                     }

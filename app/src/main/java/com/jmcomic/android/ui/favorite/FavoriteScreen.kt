@@ -13,11 +13,6 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
@@ -60,6 +55,7 @@ import com.jmcomic.android.ui.common.userMessage
 import com.jmcomic.android.core.util.forbidFiltered
 import com.jmcomic.android.ui.navigation.Routes
 import kotlinx.coroutines.launch
+import com.jmcomic.android.ui.icons.JmIcons
 
 private val FAVORITE_SORTS = listOf("收藏时间" to "mr", "更新时间" to "mp")
 
@@ -108,10 +104,10 @@ fun RemoteFavoritesScreen(nav: NavController) {
                 onBack = { nav.popBackStack() },
                 actions = {
                     IconButton(onClick = { state.showFolderManager = true }) {
-                        Icon(Icons.Filled.Add, contentDescription = "管理收藏夹")
+                        Icon(JmIcons.Add, contentDescription = "管理收藏夹")
                     }
                     IconButton(onClick = { scope.launch { state.loader.refresh() } }) {
-                        Icon(Icons.Filled.Refresh, contentDescription = "刷新")
+                        Icon(JmIcons.Refresh, contentDescription = "刷新")
                     }
                 },
             )
@@ -270,7 +266,7 @@ private fun FavoriteFolderManager(
                     ) {
                         Text(folder.name, modifier = Modifier.weight(1f))
                         IconButton(onClick = { onDelete(folder) }) {
-                            Icon(Icons.Filled.Delete, contentDescription = "删除")
+                            Icon(JmIcons.Delete, contentDescription = "删除")
                         }
                     }
                 }
@@ -347,9 +343,9 @@ fun LocalFavoritesScreen(nav: NavController) {
                                 }
                             }
                         }
-                    }) { Icon(Icons.Filled.Download, contentDescription = "导入账号收藏") }
+                    }) { Icon(JmIcons.Download, contentDescription = "导入账号收藏") }
                     IconButton(onClick = { showFolderDialog = true }) {
-                        Icon(Icons.Filled.Add, contentDescription = "新建文件夹")
+                        Icon(JmIcons.Add, contentDescription = "新建文件夹")
                     }
                     IconButton(onClick = {
                         scope.launch {
@@ -364,7 +360,7 @@ fun LocalFavoritesScreen(nav: NavController) {
                                 busy = ""
                             }
                         }
-                    }) { Icon(Icons.Filled.Refresh, contentDescription = "更新章节数") }
+                    }) { Icon(JmIcons.Refresh, contentDescription = "更新章节数") }
                 },
             )
         },

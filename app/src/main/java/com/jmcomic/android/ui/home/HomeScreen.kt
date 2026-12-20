@@ -11,9 +11,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.FilterChip
@@ -56,6 +53,7 @@ import com.jmcomic.android.ui.common.userMessage
 import com.jmcomic.android.core.util.forbidFiltered
 import com.jmcomic.android.ui.navigation.Routes
 import kotlinx.coroutines.launch
+import com.jmcomic.android.ui.icons.JmIcons
 
 private val SERIAL_TYPES = listOf(
     Triple("全部", "all", 0),
@@ -150,7 +148,7 @@ fun HomeScreen(nav: NavController, state: HomeScreenState) {
         ) {
             Text("JMComic", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
             IconButton(onClick = { showShunt = true }) {
-                Icon(Icons.Filled.Tune, contentDescription = "切换分流")
+                Icon(JmIcons.Tune, contentDescription = "切换分流")
             }
             IconButton(onClick = {
                 scope.launch {
@@ -164,7 +162,7 @@ fun HomeScreen(nav: NavController, state: HomeScreenState) {
                     }
                 }
             }) {
-                Icon(Icons.Filled.Refresh, contentDescription = "刷新")
+                Icon(JmIcons.Refresh, contentDescription = "刷新")
             }
         }
 
